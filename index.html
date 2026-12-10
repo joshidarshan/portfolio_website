@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darshan Joshi | Software Developer & Full Stack Engineer</title>
+    <meta name="description" content="Personal portfolio of Darshan Joshi - Software Developer, Full Stack Developer (PHP, Laravel, Java, Spring Boot, Python), AI & Generative AI, and DevOps Enthusiast based in Ahmedabad, Gujarat, India.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & Fira Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#0B1120',
+                            900: '#0F172A',
+                            800: '#1E293B',
+                        },
+                        sky: {
+                            400: '#38BDF8',
+                        },
+                        indigo: {
+                            400: '#818CF8',
+                        }
+                    },
+                    animation: {
+                        'blink': 'blink 1s step-end infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        blink: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle Grid Background */
+        .bg-grid-dark {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+        }
+        .bg-grid-light {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: all 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Active Navigation Indicator */
+        .nav-link.active-link {
+            color: #38BDF8;
+            background-color: rgba(56, 189, 248, 0.1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B1120;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38BDF8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-[#0B1120] dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-sky-400/25 selection:text-sky-400 overflow-x-hidden">
+
+    <!-- Ambient Decorative Background Glows -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-sky-400/10 dark:bg-sky-400/15 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute top-1/3 -right-40 w-96 h-96 bg-indigo-400/10 dark:bg-indigo-400/15 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- 1. STICKY GLASSMORPHIC NAVIGATION BAR -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/80 dark:bg-[#0B1120]/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#home" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-400 flex items-center justify-center text-[#0B1120] font-mono font-bold text-base shadow-lg shadow-sky-400/20 group-hover:scale-105 transition-transform">
+                    DJ
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-lg tracking-tight text-slate-900 dark:text-white leading-none">Darshan<span class="text-sky-400">.dev</span></span>
+                    <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Full Stack & SaaS</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <div class="hidden lg:flex items-center gap-1">
+                <a href="#about" data-section="about" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">About</a>
+                <a href="#experience" data-section="experience" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Experience</a>
+                <a href="#projects" data-section="projects" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Projects</a>
+                <a href="#skills" data-section="skills" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Skills</a>
+                <a href="#education" data-section="education" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Education</a>
+                <a href="#contact" data-section="contact" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">Contact</a>
+            </div>
+
+            <!-- Right Controls: GitHub, LinkedIn, Theme Toggle & Mobile Menu -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <a href="https://github.com/joshidarshan" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" title="GitHub (@joshidarshan)" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#1E293B] text-slate-700 dark:text-slate-300 hover:text-sky-400 hover:ring-2 hover:ring-sky-400/40 transition-all">
+                    <i class="fa-brands fa-github text-base"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/darshanjoshi-/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn (Darshan Joshi)" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#1E293B] text-slate-700 dark:text-slate-300 hover:text-indigo-400 hover:ring-2 hover:ring-indigo-400/40 transition-all">
+                    <i class="fa-brands fa-linkedin-in text-base"></i>
+                </a>
+                <button id="theme-toggle" aria-label="Toggle Dark or Light Mode" title="Switch Theme" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#1E293B] text-slate-700 dark:text-sky-400 hover:ring-2 hover:ring-sky-400/40 transition-all">
+                    <i id="theme-icon" class="fa-solid fa-sun text-base"></i>
+                </button>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" aria-label="Open Mobile Menu" class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-[#1E293B] text-slate-700 dark:text-slate-200 hover:text-sky-400 transition-colors">
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white/95 dark:bg-[#0B1120]/95 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-6 space-y-1.5 shadow-2xl">
+            <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-sky-400/10 hover:text-sky-400 transition-colors">About</a>
+            <a href="#experience" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-sky-400/10 hover:text-sky-400 transition-colors">Experience</a>
+            <a href="#projects" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-sky-400/10 hover:text-sky-400 transition-colors">Projects</a>
+            <a href="#skills" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-sky-400/10 hover:text-sky-400 transition-colors">Skills</a>
+            <a href="#education" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-sky-400/10 hover:text-sky-400 transition-colors">Education</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-sky-400/10 hover:text-sky-400 transition-colors">Contact</a>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+        <!-- 2. HERO SECTION -->
+        <section id="home" class="relative min-h-screen flex items-center pt-24 pb-16 sm:pt-32 sm:pb-24 bg-grid-light dark:bg-grid-dark overflow-hidden">
+            <!-- Subtle Interactive Particle Canvas -->
+            <canvas id="hero-particles" class="absolute inset-0 w-full h-full pointer-events-none opacity-60"></canvas>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                    
+                    <!-- Left Column: Intro Text & CTAs -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <!-- Status Badge -->
+                        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-sky-400/10 border border-sky-400/25 text-sky-600 dark:text-sky-400 font-mono text-xs sm:text-sm">
+                            <span class="relative flex h-2.5 w-2.5">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-400"></span>
+                            </span>
+                            <span>Available for Opportunities • Ahmedabad, Gujarat, India</span>
+                        </div>
+
+                        <!-- Main Title -->
+                        <div class="space-y-2">
+                            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                                Hi, I'm <span class="bg-gradient-to-r from-sky-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent">Darshan Joshi</span>
+                            </h1>
+                        </div>
+
+                        <!-- Animated Typing Subtitle -->
+                        <div class="h-9 flex items-center justify-center lg:justify-start font-mono text-base sm:text-lg md:text-xl">
+                            <span class="text-indigo-400 mr-2 font-bold">$</span>
+                            <span id="typing-text" class="text-sky-600 dark:text-sky-400 font-semibold"></span>
+                            <span class="inline-block w-2.5 h-5 sm:h-6 bg-indigo-400 ml-1 animate-blink"></span>
+                        </div>
+
+                        <!-- Summary -->
+                        <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Software Developer &amp; MCA student passionate about building scalable software, modern web applications, SaaS solutions, and RESTful APIs—with hands-on experience in <strong class="text-slate-900 dark:text-white font-semibold">Laravel</strong>, <strong class="text-slate-900 dark:text-white font-semibold">Java/Spring Boot</strong>, <strong class="text-slate-900 dark:text-white font-semibold">Python</strong>, <strong class="text-slate-900 dark:text-white font-semibold">AI/ML</strong>, and <strong class="text-slate-900 dark:text-white font-semibold">DevOps</strong>.
+                        </p>
+
+                        <!-- Call-To-Action Buttons -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+                            <a href="#projects" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-400 text-[#0B1120] font-bold text-sm sm:text-base shadow-lg shadow-sky-400/20 hover:shadow-sky-400/35 hover:-translate-y-0.5 transition-all">
+                                <i class="fa-solid fa-layer-group"></i>
+                                <span>View Projects</span>
+                            </a>
+                            <a href="https://github.com/joshidarshan" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white dark:bg-[#1E293B] text-slate-800 dark:text-white border border-slate-300 dark:border-slate-700 font-semibold text-sm sm:text-base hover:border-sky-400 dark:hover:border-sky-400 hover:-translate-y-0.5 transition-all">
+                                <i class="fa-brands fa-github text-sky-400"></i>
+                                <span>GitHub Profile</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/darshanjoshi-/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white dark:bg-[#1E293B] text-slate-800 dark:text-white border border-slate-300 dark:border-slate-700 font-semibold text-sm sm:text-base hover:border-indigo-400 dark:hover:border-indigo-400 hover:-translate-y-0.5 transition-all">
+                                <i class="fa-brands fa-linkedin text-indigo-400"></i>
+                                <span>LinkedIn</span>
+                            </a>
+                        </div>
+
+                        <!-- Quick Copy Email Pill -->
+                        <div class="pt-1 flex items-center justify-center lg:justify-start">
+                            <button onclick="copyEmail()" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-slate-200/70 dark:bg-[#1E293B]/80 border border-slate-300/70 dark:border-slate-700/80 text-xs sm:text-sm font-mono text-slate-700 dark:text-slate-300 hover:border-sky-400 transition-all group">
+                                <i class="fa-solid fa-envelope text-sky-400"></i>
+                                <span>darshanjoshi537@gmail.com</span>
+                                <span class="px-2 py-0.5 rounded bg-sky-400/15 text-sky-600 dark:text-sky-400 text-[11px] group-hover:bg-sky-400 group-hover:text-[#0B1120] transition-colors">
+                                    Copy
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive Developer Profile Card / Terminal Snippet -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-full max-w-md animate-float">
+                            <!-- Ambient Glow -->
+                            <div class="absolute -inset-2 bg-gradient-to-r from-sky-400 to-indigo-400 rounded-2xl blur-xl opacity-20 dark:opacity-25"></div>
+
+                            <!-- Glassmorphic Terminal Card -->
+                            <div class="relative rounded-2xl bg-[#0F172A]/95 border border-slate-700/80 shadow-2xl overflow-hidden backdrop-blur-xl">
+                                <!-- Terminal Header -->
+                                <div class="flex items-center justify-between px-4 py-3 bg-[#0B1120] border-b border-slate-800">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-3 h-3 rounded-full bg-rose-500/90"></span>
+                                        <span class="w-3 h-3 rounded-full bg-amber-400/90"></span>
+                                        <span class="w-3 h-3 rounded-full bg-emerald-500/90"></span>
+                                    </div>
+                                    <span class="font-mono text-xs text-slate-400">darshan.config.json</span>
+                                    <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-indigo-400/15 text-indigo-300 border border-indigo-400/30">v2026.1</span>
+                                </div>
+
+                                <!-- Code Block -->
+                                <div class="p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed text-slate-300 overflow-x-auto">
+<pre><code>{
+  <span class="text-sky-400">"developer"</span>: <span class="text-emerald-400">"Darshan Joshi"</span>,
+  <span class="text-sky-400">"location"</span>: <span class="text-emerald-400">"Ahmedabad, Gujarat, India"</span>,
+  <span class="text-sky-400">"education"</span>: <span class="text-emerald-400">"MCA @ LJ University"</span>,
+  <span class="text-sky-400">"roles"</span>: [
+    <span class="text-indigo-300">"Laravel Developer @ EliteEvince®"</span>,
+    <span class="text-indigo-300">"Full Stack Engineer @ UpTeams®"</span>
+  ],
+  <span class="text-sky-400">"coreStack"</span>: {
+    <span class="text-amber-300">"backend"</span>: [<span class="text-emerald-400">"Laravel"</span>, <span class="text-emerald-400">"Spring Boot"</span>, <span class="text-emerald-400">"Python"</span>],
+    <span class="text-amber-300">"ai_ml"</span>: [<span class="text-emerald-400">"AI & Generative AI"</span>, <span class="text-emerald-400">"LLMs"</span>],
+    <span class="text-amber-300">"devops"</span>: [<span class="text-emerald-400">"Docker"</span>, <span class="text-emerald-400">"Kubernetes"</span>]
+  }
+}</code></pre>
+                                </div>
+
+                                <!-- Interactive Stack Pills Footer -->
+                                <div class="px-5 py-3.5 bg-[#0B1120]/90 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+                                    <span class="text-sky-400 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-terminal"></i> Full Stack • SaaS • AI/ML
+                                    </span>
+                                    <span class="text-indigo-400">@joshidarshan</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ABOUT & CURRENT FOCUS SECTION -->
+        <section id="about" class="py-20 sm:py-28 relative border-t border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal max-w-3xl mx-auto text-center mb-14">
+                    <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-sky-500 dark:text-sky-400 font-semibold">01. About &amp; Current Focus</span>
+                    <h2 class="font-display mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+                        Building Scalable Software, SaaS &amp; Intelligent Systems
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start reveal">
+                    <!-- Bio & Certifications Column -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="rounded-2xl bg-white dark:bg-[#1E293B]/60 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xl space-y-4 text-slate-600 dark:text-slate-300 text-base leading-relaxed">
+                            <p>
+                                I'm a <strong class="text-slate-900 dark:text-white font-semibold">Software Developer</strong> and motivated <strong class="text-sky-600 dark:text-sky-400 font-semibold">Master of Computer Applications (MCA)</strong> student at <strong class="text-slate-900 dark:text-white font-semibold">LJ University</strong>, with a solid foundation in computer programming, relational databases, and full-stack web development (BCA, 8.01 CGPA).
+                            </p>
+                            <p>
+                                Currently working as a <strong class="text-slate-900 dark:text-white font-semibold">Laravel Developer at EliteEvince Technologies®</strong> and <strong class="text-slate-900 dark:text-white font-semibold">Full Stack Engineer at UpTeams®</strong>, I focus on architecting reliable SaaS applications, RESTful APIs, and user-centric web platforms while actively exploring AI, Generative AI, and cloud-native DevOps.
+                            </p>
+
+                            <!-- Verified Certifications -->
+                            <div class="pt-4 border-t border-slate-200 dark:border-slate-700/80">
+                                <h3 class="font-mono text-xs uppercase tracking-wider text-indigo-500 dark:text-indigo-400 font-bold mb-3">
+                                    <i class="fa-solid fa-certificate mr-1.5"></i> Verified Certifications
+                                </h3>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#0B1120]/80 border border-slate-200 dark:border-slate-800 flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-lg bg-sky-400/15 text-sky-400 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-award"></i>
+                                        </div>
+                                        <div>
+                                            <div class="text-xs font-bold text-slate-900 dark:text-white">C# for .NET Developers</div>
+                                            <div class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Coursera</div>
+                                        </div>
+                                    </div>
+                                    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#0B1120]/80 border border-slate-200 dark:border-slate-800 flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-lg bg-indigo-400/15 text-indigo-400 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-database"></i>
+                                        </div>
+                                        <div>
+                                            <div class="text-xs font-bold text-slate-900 dark:text-white">Databases and SQL</div>
+                                            <div class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Coursera</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Highlight Focus Cards Column -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <!-- Highlight Card 1 -->
+                        <div class="rounded-2xl bg-white dark:bg-[#1E293B]/60 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-6 shadow-lg hover:border-sky-400/50 transition-all">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-sky-400/15 text-sky-400 flex items-center justify-center text-xl shrink-0">
+                                    <i class="fa-solid fa-code"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Full Stack &amp; SaaS Engineering</h3>
+                                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+                                        Building scalable multi-tenant web applications, backend architectures, and RESTful APIs using <span class="font-mono text-xs text-sky-500 dark:text-sky-400">Laravel &amp; PHP</span>, <span class="font-mono text-xs text-sky-500 dark:text-sky-400">Java &amp; Spring Boot</span>, and modern frontend stacks.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Highlight Card 2 -->
+                        <div class="rounded-2xl bg-white dark:bg-[#1E293B]/60 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-6 shadow-lg hover:border-indigo-400/50 transition-all">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-indigo-400/15 text-indigo-400 flex items-center justify-center text-xl shrink-0">
+                                    <i class="fa-solid fa-brain"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">AI, Machine Learning &amp; Generative AI</h3>
+                                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+                                        Exploring practical <span class="font-mono text-xs text-indigo-500 dark:text-indigo-400">AI &amp; ML</span> workflows, <span class="font-mono text-xs text-indigo-500 dark:text-indigo-400">LLM Integration</span>, and <span class="font-mono text-xs text-indigo-500 dark:text-indigo-400">Prompt Engineering</span> in Python to build smarter software features.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Highlight Card 3 -->
+                        <div class="rounded-2xl bg-white dark:bg-[#1E293B]/60 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-6 shadow-lg hover:border-sky-400/50 transition-all">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-sky-400/15 text-sky-400 flex items-center justify-center text-xl shrink-0">
+                                    <i class="fa-solid fa-server"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">DevOps &amp; Cloud Monitoring</h3>
+                                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+                                        Containerizing and observing applications with <span class="font-mono text-xs text-sky-500 dark:text-sky-400">Docker</span>, <span class="font-mono text-xs text-sky-500 dark:text-sky-400">Kubernetes</span>, <span class="font-mono text-xs text-sky-500 dark:text-sky-400">Linux</span>, <span class="font-mono text-xs text-sky-500 dark:text-sky-400">Prometheus</span>, <span class="font-mono text-xs text-sky-500 dark:text-sky-400">Grafana</span>, and <span class="font-mono text-xs text-sky-500 dark:text-sky-400">OpenTelemetry</span>.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. EXPERIENCE SECTION (TIMELINE) -->
+        <section id="experience" class="py-20 sm:py-28 bg-slate-100/70 dark:bg-[#0F172A]/50 border-t border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal max-w-3xl mx-auto text-center mb-16">
+                    <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-sky-500 dark:text-sky-400 font-semibold">02. Career &amp; Roles</span>
+                    <h2 class="font-display mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+                        Professional Experience
+                    </h2>
+                    <p class="mt-3 text-slate-600 dark:text-slate-400">
+                        Building production Laravel backends and full-stack SaaS applications in Ahmedabad, Gujarat.
+                    </p>
+                </div>
+
+                <!-- Vertical Experience Timeline -->
+                <div class="relative border-l-2 border-sky-400/40 ml-4 sm:ml-6 space-y-10 reveal">
+                    
+                    <!-- Experience 1: EliteEvince Technologies® -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-sky-400 border-4 border-slate-50 dark:border-[#0B1120] shadow-md shadow-sky-400/40"></span>
+                        <div class="rounded-2xl bg-white dark:bg-[#1E293B]/70 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-lg hover:border-sky-400/50 transition-all">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-sky-400/15 text-sky-600 dark:text-sky-400">
+                                    January 2026 – Present
+                                </span>
+                                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">
+                                    <i class="fa-solid fa-location-dot text-sky-400 mr-1"></i>Ahmedabad, Gujarat, India
+                                </span>
+                            </div>
+                            <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                                Laravel Developer
+                            </h3>
+                            <div class="text-sm sm:text-base font-semibold text-indigo-500 dark:text-indigo-400 mt-0.5">
+                                EliteEvince Technologies®
+                            </div>
+                            <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Developing and maintaining scalable Laravel backend architectures, RESTful APIs, and full-stack web solutions with clean database design and reliable performance.
+                            </p>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#0B1120] text-sky-600 dark:text-sky-400 border border-slate-200 dark:border-slate-800">PHP</span>
+                                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#0B1120] text-sky-600 dark:text-sky-400 border border-slate-200 dark:border-slate-800">Laravel</span>
+                                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#0B1120] text-sky-600 dark:text-sky-400 border border-slate-200 dark:border-slate-800">RESTful APIs</span>
+                                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#0B1120] text-sky-600 dark:text-sky-400 border border-slate-200 dark:border-slate-800">MySQL</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience 2: UpTeams® -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-indigo-400 border-4 border-slate-50 dark:border-[#0B1120] shadow-md shadow-indigo-400/40"></span>
+                        <div class="rounded-2xl bg-white dark:bg-[#1E293B]/70 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-lg hover:border-indigo-400/50 transition-all">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-indigo-400/15 text-indigo-600 dark:text-indigo-400">
+                                    January 2026 – Present
+                                </span>
+                                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">
+                                    <i class="fa-solid fa-location-dot text-indigo-400 mr-1"></i>Ahmedabad, Gujarat, India
+                                </span>
+                            </div>
+                            <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                                Full Stack Engineer
+                            </h3>
+                            <div class="text-sm sm:text-base font-semibold text-sky-500 dark:text-sky-400 mt-0.5">
+                                UpTeams® | Field Staff Productivity App
+                            </div>
+                            <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Engineering end-to-end features for a field staff productivity SaaS application, optimizing operational workflows, reporting dashboards, and real-time tracking.
+                            </p>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#0B1120] text-indigo-600 dark:text-indigo-400 border border-slate-200 dark:border-slate-800">Full Stack SaaS</span>
+                                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#0B1120] text-indigo-600 dark:text-indigo-400 border border-slate-200 dark:border-slate-800">Laravel</span>
+                                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#0B1120] text-indigo-600 dark:text-indigo-400 border border-slate-200 dark:border-slate-800">Workflow Optimization</span>
+                                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#0B1120] text-indigo-600 dark:text-indigo-400 border border-slate-200 dark:border-slate-800">Real-Time Tracking</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. FEATURED PROJECTS SECTION -->
+        <section id="projects" class="py-20 sm:py-28 border-t border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                    <div>
+                        <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-sky-500 dark:text-sky-400 font-semibold">03. Featured Projects</span>
+                        <h2 class="font-display mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+                            Applications &amp; SaaS Platforms
+                        </h2>
+                        <p class="mt-2 text-slate-600 dark:text-slate-400 max-w-xl">
+                            Filter by technology stack or click any project card to view detailed features and architecture.
+                        </p>
+                    </div>
+
+                    <!-- Interactive Filter Tabs -->
+                    <div class="inline-flex flex-wrap p-1.5 rounded-xl bg-slate-200/80 dark:bg-[#1E293B] border border-slate-300/60 dark:border-slate-700/80 self-start md:self-auto" role="tablist">
+                        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-sky-400 text-slate-900 dark:text-[#0B1120] shadow-sm">
+                            All
+                        </button>
+                        <button data-filter="laravel" class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                            Laravel / PHP
+                        </button>
+                        <button data-filter="dotnet" class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                            .NET / C#
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Projects Grid -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 reveal">
+                    
+                    <!-- Project 1: LPG Booking System -->
+                    <article data-category="laravel" class="project-card group rounded-2xl bg-white dark:bg-[#1E293B]/70 backdrop-blur-md border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg hover:shadow-sky-400/10 hover:border-sky-400/50 transition-all duration-300 flex flex-col">
+                        <!-- Custom SVG Architecture Illustration -->
+                        <div class="relative h-48 bg-gradient-to-br from-[#0B1120] via-sky-950/70 to-[#0F172A] p-6 flex items-center justify-center overflow-hidden border-b border-slate-800">
+                            <svg class="w-full h-full max-w-[240px] opacity-90 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 240 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="12" y="12" width="216" height="106" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+                                <!-- Cylinder Icon -->
+                                <rect x="34" y="42" width="36" height="52" rx="10" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="1.5"/>
+                                <path d="M44 42V34H60V42" stroke="#38BDF8" stroke-width="1.5"/>
+                                <rect x="44" y="60" width="16" height="5" rx="2.5" fill="#38BDF8"/>
+                                <!-- Dashboard Cards -->
+                                <rect x="86" y="26" width="126" height="24" rx="5" fill="#1E293B" stroke="#818CF8" stroke-width="1"/>
+                                <circle cx="100" cy="38" r="4" fill="#34D399"/>
+                                <rect x="112" y="35" width="64" height="6" rx="3" fill="#E2E8F0"/>
+                                <rect x="86" y="58" width="58" height="46" rx="6" fill="#1E293B"/>
+                                <rect x="154" y="58" width="58" height="46" rx="6" fill="#1E293B"/>
+                                <rect x="96" y="70" width="38" height="6" rx="3" fill="#38BDF8"/>
+                                <rect x="96" y="83" width="26" height="6" rx="3" fill="#64748B"/>
+                                <rect x="164" y="70" width="38" height="8" rx="4" fill="#34D399" fill-opacity="0.3"/>
+                                <rect x="164" y="85" width="28" height="5" rx="2.5" fill="#94A3B8"/>
+                            </svg>
+                            <span class="absolute top-3.5 right-3.5 font-mono text-[11px] font-semibold px-2.5 py-1 rounded-full bg-sky-400/20 text-sky-300 border border-sky-400/30 backdrop-blur-sm">
+                                Laravel / PHP
+                            </span>
+                        </div>
+
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-sky-400 transition-colors">
+                                    LPG Booking System
+                                </h3>
+                                <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    Web-based LPG booking platform featuring customer login, booking request history, admin approval workflows, normalized MySQL CRUD operations, and status tracking dashboards.
+                                </p>
+                            </div>
+
+                            <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-700/70">
+                                <div class="flex flex-wrap gap-1.5 mb-4">
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-[#0B1120] text-sky-600 dark:text-sky-400">Laravel</span>
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-[#0B1120] text-sky-600 dark:text-sky-400">MySQL</span>
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-[#0B1120] text-sky-600 dark:text-sky-400">HTML/CSS</span>
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-[#0B1120] text-sky-600 dark:text-sky-400">JavaScript</span>
+                                </div>
+                                <button onclick="openProjectModal('lpg')" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-[#0B1120] hover:bg-sky-400 dark:hover:bg-sky-400 text-slate-800 dark:text-white hover:text-[#0B1120] font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+                                    <span>View Project Details</span>
+                                    <i class="fa-solid fa-up-right-from-square text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Student Management System -->
+                    <article data-category="dotnet" class="project-card group rounded-2xl bg-white dark:bg-[#1E293B]/70 backdrop-blur-md border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg hover:shadow-indigo-400/10 hover:border-indigo-400/50 transition-all duration-300 flex flex-col">
+                        <!-- Custom SVG Illustration -->
+                        <div class="relative h-48 bg-gradient-to-br from-[#0B1120] via-indigo-950/70 to-[#0F172A] p-6 flex items-center justify-center overflow-hidden border-b border-slate-800">
+                            <svg class="w-full h-full max-w-[240px] opacity-90 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 240 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="12" y="12" width="216" height="106" rx="10" fill="#0F172A" stroke="#818CF8" stroke-width="1.5"/>
+                                <!-- Graduation Cap & Records -->
+                                <path d="M56 38L84 50L56 62L28 50L56 38Z" fill="#818CF8" fill-opacity="0.25" stroke="#818CF8" stroke-width="1.5"/>
+                                <path d="M38 55V68C38 73 46 77 56 77C66 77 74 73 74 68V55" stroke="#818CF8" stroke-width="1.5"/>
+                                <rect x="34" y="88" width="44" height="6" rx="3" fill="#38BDF8"/>
+                                <!-- Data Table Rows -->
+                                <rect x="98" y="28" width="114" height="18" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="1"/>
+                                <rect x="106" y="34" width="52" height="5" rx="2.5" fill="#E2E8F0"/>
+                                <rect x="98" y="54" width="114" height="18" rx="4" fill="#1E293B"/>
+                                <rect x="106" y="60" width="64" height="5" rx="2.5" fill="#94A3B8"/>
+                                <rect x="98" y="80" width="114" height="18" rx="4" fill="#1E293B"/>
+                                <rect x="106" y="86" width="46" height="5" rx="2.5" fill="#94A3B8"/>
+                            </svg>
+                            <span class="absolute top-3.5 right-3.5 font-mono text-[11px] font-semibold px-2.5 py-1 rounded-full bg-indigo-400/20 text-indigo-300 border border-indigo-400/30 backdrop-blur-sm">
+                                .NET / C#
+                            </span>
+                        </div>
+
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-indigo-400 transition-colors">
+                                        Student Management System
+                                    </h3>
+                                    <a href="https://github.com/joshidarshan/College-Management-system" target="_blank" rel="noopener noreferrer" title="View on GitHub" class="text-slate-400 hover:text-indigo-400 transition-colors p-1">
+                                        <i class="fa-brands fa-github text-lg"></i>
+                                    </a>
+                                </div>
+                                <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    Comprehensive student management portal handling student records, courses, and exam results with full CRUD functionality, secure login authentication, and SQL Server integration.
+                                </p>
+                            </div>
+
+                            <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-700/70">
+                                <div class="flex flex-wrap gap-1.5 mb-4">
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-[#0B1120] text-indigo-600 dark:text-indigo-400">ASP.NET Web Forms</span>
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-[#0B1120] text-indigo-600 dark:text-indigo-400">C#</span>
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-[#0B1120] text-indigo-600 dark:text-indigo-400">SQL Server</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="openProjectModal('sms')" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-[#0B1120] hover:bg-indigo-400 dark:hover:bg-indigo-400 text-slate-800 dark:text-white hover:text-[#0B1120] font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+                                        <span>Details</span>
+                                        <i class="fa-solid fa-up-right-from-square text-xs"></i>
+                                    </button>
+                                    <a href="https://github.com/joshidarshan/College-Management-system" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3.5 rounded-xl bg-slate-100 dark:bg-[#0B1120] hover:border-indigo-400 border border-transparent text-slate-800 dark:text-white font-mono text-xs font-semibold transition-colors flex items-center gap-1.5">
+                                        <i class="fa-brands fa-github"></i>
+                                        <span>Code</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: UpTeams® — Field Staff Productivity Platform -->
+                    <article data-category="laravel" class="project-card group rounded-2xl bg-white dark:bg-[#1E293B]/70 backdrop-blur-md border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg hover:shadow-sky-400/10 hover:border-sky-400/50 transition-all duration-300 flex flex-col">
+                        <!-- Custom SVG SaaS Illustration -->
+                        <div class="relative h-48 bg-gradient-to-br from-[#0B1120] via-blue-950/70 to-[#0F172A] p-6 flex items-center justify-center overflow-hidden border-b border-slate-800">
+                            <svg class="w-full h-full max-w-[240px] opacity-90 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 240 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="12" y="12" width="216" height="106" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+                                <!-- Team Nodes & Tracking Map -->
+                                <circle cx="56" cy="48" r="10" fill="#38BDF8" fill-opacity="0.25" stroke="#38BDF8" stroke-width="1.5"/>
+                                <circle cx="42" cy="84" r="8" fill="#818CF8" fill-opacity="0.25" stroke="#818CF8" stroke-width="1.5"/>
+                                <circle cx="74" cy="84" r="8" fill="#34D399" fill-opacity="0.25" stroke="#34D399" stroke-width="1.5"/>
+                                <path d="M52 57L45 76M61 57L71 76" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="2 2"/>
+                                <!-- Productivity Metrics -->
+                                <rect x="100" y="28" width="112" height="32" rx="6" fill="#1E293B" stroke="#38BDF8" stroke-width="1"/>
+                                <path d="M112 50L128 38L142 44L162 33L184 39" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+                                <rect x="100" y="68" width="112" height="34" rx="6" fill="#1E293B"/>
+                                <rect x="112" y="78" width="54" height="5" rx="2.5" fill="#E2E8F0"/>
+                                <rect x="112" y="88" width="84" height="5" rx="2.5" fill="#818CF8"/>
+                            </svg>
+                            <span class="absolute top-3.5 right-3.5 font-mono text-[11px] font-semibold px-2.5 py-1 rounded-full bg-sky-400/20 text-sky-300 border border-sky-400/30 backdrop-blur-sm">
+                                SaaS • Production
+                            </span>
+                        </div>
+
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-sky-400 transition-colors">
+                                    UpTeams® — Field Staff Productivity Platform
+                                </h3>
+                                <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    SaaS productivity application built for managing and streamlining field staff operations, task workflows, and real-time performance reporting.
+                                </p>
+                            </div>
+
+                            <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-700/70">
+                                <div class="flex flex-wrap gap-1.5 mb-4">
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-[#0B1120] text-sky-600 dark:text-sky-400">Full Stack</span>
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-[#0B1120] text-sky-600 dark:text-sky-400">SaaS</span>
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-[#0B1120] text-sky-600 dark:text-sky-400">REST APIs</span>
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-[#0B1120] text-sky-600 dark:text-sky-400">Laravel</span>
+                                </div>
+                                <button onclick="openProjectModal('upteams')" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-[#0B1120] hover:bg-sky-400 dark:hover:bg-sky-400 text-slate-800 dark:text-white hover:text-[#0B1120] font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+                                    <span>View Platform Scope</span>
+                                    <i class="fa-solid fa-up-right-from-square text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. TECHNICAL SKILLS SECTION -->
+        <section id="skills" class="py-20 sm:py-28 bg-slate-100/70 dark:bg-[#0F172A]/50 border-t border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal max-w-3xl mx-auto text-center mb-14">
+                    <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-sky-500 dark:text-sky-400 font-semibold">04. Technical Stack</span>
+                    <h2 class="font-display mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+                        Skills &amp; Technologies
+                    </h2>
+                    <p class="mt-3 text-slate-600 dark:text-slate-400">
+                        Languages, frameworks, databases, AI/ML tools, and DevOps monitoring technologies from my engineering toolkit.
+                    </p>
+                </div>
+
+                <!-- 6 Categorized Skill Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                    
+                    <!-- 1. Programming Languages -->
+                    <div class="rounded-2xl bg-white dark:bg-[#1E293B]/70 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-6 shadow-lg hover:border-sky-400/50 transition-all">
+                        <div class="flex items-center gap-3.5 mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-sky-400/15 text-sky-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Programming Languages</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-sky-400 transition-colors">Java</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-sky-400 transition-colors">Python</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-sky-400 transition-colors">PHP</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-sky-400 transition-colors">C</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-sky-400 transition-colors">C#</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-sky-400 transition-colors">JavaScript</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-sky-400 transition-colors">HTML</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-sky-400 transition-colors">CSS</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-sky-400 transition-colors">SQL</span>
+                        </div>
+                    </div>
+
+                    <!-- 2. Frameworks & Web -->
+                    <div class="rounded-2xl bg-white dark:bg-[#1E293B]/70 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-6 shadow-lg hover:border-indigo-400/50 transition-all">
+                        <div class="flex items-center gap-3.5 mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-indigo-400/15 text-indigo-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Frameworks &amp; Web</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-colors">Laravel</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-colors">Spring Boot</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-colors">ASP.NET</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-colors">React</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-colors">Next.js</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-colors">Node.js</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-colors">Express</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-colors">Tailwind CSS</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-colors">Bootstrap</span>
+                        </div>
+                    </div>
+
+                    <!-- 3. Databases -->
+                    <div class="rounded-2xl bg-white dark:bg-[#1E293B]/70 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-6 shadow-lg hover:border-sky-400/50 transition-all">
+                        <div class="flex items-center gap-3.5 mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-sky-400/15 text-sky-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-database"></i>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Databases</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-sky-400 transition-colors">MySQL</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-sky-400 transition-colors">PostgreSQL</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-sky-400 transition-colors">SQL Server</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-sky-400 transition-colors">MongoDB</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-sky-400 transition-colors">Firebase</span>
+                        </div>
+                    </div>
+
+                    <!-- 4. AI & Generative AI -->
+                    <div class="rounded-2xl bg-white dark:bg-[#1E293B]/70 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-6 shadow-lg hover:border-indigo-400/50 transition-all">
+                        <div class="flex items-center gap-3.5 mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-indigo-400/15 text-indigo-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">AI &amp; Generative AI</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-colors">Artificial Intelligence</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-colors">Machine Learning</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-colors">Generative AI</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-colors">LLM Integration</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-colors">Prompt Engineering</span>
+                        </div>
+                    </div>
+
+                    <!-- 5. DevOps & Monitoring -->
+                    <div class="rounded-2xl bg-white dark:bg-[#1E293B]/70 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-6 shadow-lg hover:border-sky-400/50 transition-all">
+                        <div class="flex items-center gap-3.5 mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-sky-400/15 text-sky-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-cloud"></i>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">DevOps &amp; Monitoring</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-sky-400 transition-colors">Docker</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-sky-400 transition-colors">Kubernetes</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-sky-400 transition-colors">Linux</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-sky-400 transition-colors">Git</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-sky-400 transition-colors">GitHub</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-sky-400 transition-colors">Prometheus</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-sky-400 transition-colors">Grafana</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-sky-400 transition-colors">OpenTelemetry</span>
+                        </div>
+                    </div>
+
+                    <!-- 6. Tools & IDEs -->
+                    <div class="rounded-2xl bg-white dark:bg-[#1E293B]/70 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-6 shadow-lg hover:border-indigo-400/50 transition-all">
+                        <div class="flex items-center gap-3.5 mb-5">
+                            <div class="w-11 h-11 rounded-xl bg-indigo-400/15 text-indigo-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-toolbox"></i>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Tools &amp; IDEs</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-colors">VS Code</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-colors">IntelliJ IDEA</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-colors">PyCharm</span>
+                            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-[#0B1120] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-colors">Postman</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. GITHUB STATS & ACTIVITY SHOWCASE -->
+        <section id="github-stats" class="py-20 sm:py-24 border-t border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+                    <div>
+                        <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-sky-500 dark:text-sky-400 font-semibold">05. Open Source &amp; Activity</span>
+                        <h2 class="font-display mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+                            GitHub Stats &amp; Contributions
+                        </h2>
+                    </div>
+                    <a href="https://github.com/joshidarshan" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-400 text-[#0B1120] font-bold text-sm shadow-lg shadow-sky-400/20 hover:-translate-y-0.5 transition-all self-start sm:self-auto">
+                        <i class="fa-brands fa-github text-base"></i>
+                        <span>Explore @joshidarshan</span>
+                    </a>
+                </div>
+
+                <!-- GitHub Stats Cards Grid with Graceful Fallbacks -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 reveal">
+                    <!-- Card 1: GitHub Readme Stats -->
+                    <div class="rounded-2xl bg-[#0F172A] border border-slate-800 p-4 flex items-center justify-center min-h-[195px] shadow-xl overflow-hidden">
+                        <img 
+                            src="https://github-readme-stats.vercel.app/api?username=joshidarshan&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0F172A&title_color=38BDF8&icon_color=818CF8&text_color=E2E8F0&rank_icon=github" 
+                            alt="Darshan Joshi GitHub Statistics"
+                            class="w-full h-auto max-h-48 object-contain"
+                            onerror="this.parentElement.innerHTML='<div class=\'text-center p-4 space-y-2\'><i class=\'fa-brands fa-github text-3xl text-sky-400\'></i><div class=\'font-display font-bold text-white\'>@joshidarshan</div><div class=\'font-mono text-xs text-slate-400\'>Full Stack &amp; SaaS Repositories</div><a href=\'https://github.com/joshidarshan\' target=\'_blank\' class=\'inline-block mt-2 text-xs font-mono text-sky-400 underline\'>View on GitHub →</a></div>'"
+                        />
+                    </div>
+
+                    <!-- Card 2: Top Languages -->
+                    <div class="rounded-2xl bg-[#0F172A] border border-slate-800 p-4 flex items-center justify-center min-h-[195px] shadow-xl overflow-hidden">
+                        <img 
+                            src="https://github-readme-stats.vercel.app/api/top-langs/?username=joshidarshan&layout=compact&theme=tokyonight&hide_border=true&bg_color=0F172A&title_color=38BDF8&text_color=E2E8F0&langs_count=8" 
+                            alt="Darshan Joshi Top Languages"
+                            class="w-full h-auto max-h-48 object-contain"
+                            onerror="this.parentElement.innerHTML='<div class=\'text-center p-4 space-y-2\'><i class=\'fa-solid fa-code text-3xl text-indigo-400\'></i><div class=\'font-display font-bold text-white\'>Core Languages</div><div class=\'font-mono text-xs text-slate-400\'>PHP • Java • Python • C# • JS • SQL</div></div>'"
+                        />
+                    </div>
+
+                    <!-- Card 3: GitHub Streak Stats -->
+                    <div class="rounded-2xl bg-[#0F172A] border border-slate-800 p-4 flex items-center justify-center min-h-[195px] shadow-xl overflow-hidden">
+                        <img 
+                            src="https://streak-stats.demolab.com/?user=joshidarshan&theme=tokyonight&hide_border=true&background=0F172A&ring=38BDF8&fire=818CF8&currStreakLabel=38BDF8" 
+                            alt="Darshan Joshi GitHub Streak"
+                            class="w-full h-auto max-h-48 object-contain"
+                            onerror="this.parentElement.innerHTML='<div class=\'text-center p-4 space-y-2\'><i class=\'fa-solid fa-fire text-3xl text-sky-400\'></i><div class=\'font-display font-bold text-white\'>Consistent Builder</div><div class=\'font-mono text-xs text-slate-400\'>Building Web, SaaS &amp; AI/ML Projects</div></div>'"
+                        />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. EDUCATION SECTION -->
+        <section id="education" class="py-20 sm:py-28 bg-slate-100/70 dark:bg-[#0F172A]/50 border-t border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal max-w-3xl mx-auto text-center mb-16">
+                    <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-sky-500 dark:text-sky-400 font-semibold">06. Academic Background</span>
+                    <h2 class="font-display mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+                        Education
+                    </h2>
+                    <p class="mt-3 text-slate-600 dark:text-slate-400">
+                        Academic progression from Higher Secondary Commerce &amp; E-Commerce to BCA and Master of Computer Applications (MCA).
+                    </p>
+                </div>
+
+                <!-- Vertical Education Timeline (Matching Experience Timeline) -->
+                <div class="relative border-l-2 border-sky-400/40 ml-4 sm:ml-6 space-y-10 reveal">
+                    
+                    <!-- Degree 1: MCA -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-sky-400 border-4 border-slate-50 dark:border-[#0B1120] shadow-md shadow-sky-400/40"></span>
+                        <div class="rounded-2xl bg-white dark:bg-[#1E293B]/70 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-lg hover:border-sky-400/50 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-sky-400/15 text-sky-400 flex items-center justify-center text-xl shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                                        Master of Computer Applications (MCA)
+                                    </h3>
+                                    <p class="text-sm sm:text-base font-medium text-sky-600 dark:text-sky-400 mt-0.5">
+                                        LJ University — Ahmedabad, Gujarat
+                                    </p>
+                                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                                        Computer Applications • Advanced Software Engineering &amp; Full Stack Development
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="sm:text-right shrink-0">
+                                <span class="inline-block font-mono text-xs font-semibold px-3 py-1.5 rounded-full bg-sky-400/15 text-sky-600 dark:text-sky-400">
+                                    July 2024 – May 2026
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Degree 2: BCA -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-indigo-400 border-4 border-slate-50 dark:border-[#0B1120] shadow-md shadow-indigo-400/40"></span>
+                        <div class="rounded-2xl bg-white dark:bg-[#1E293B]/70 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-lg hover:border-indigo-400/50 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-indigo-400/15 text-indigo-400 flex items-center justify-center text-xl shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-laptop-code"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                                        Bachelor of Computer Applications (BCA)
+                                    </h3>
+                                    <p class="text-sm sm:text-base font-medium text-indigo-600 dark:text-indigo-400 mt-0.5">
+                                        Natubhai V. Patel College of Pure &amp; Applied Sciences (CVM University) — Anand
+                                    </p>
+                                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                                        Computer Programming, Full Stack Developer, Database Management
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="sm:text-right shrink-0 flex sm:flex-col items-center sm:items-end gap-2">
+                                <span class="inline-block font-mono text-xs font-semibold px-3 py-1.5 rounded-full bg-indigo-400/15 text-indigo-600 dark:text-indigo-400">
+                                    Dec 2021 – May 2024
+                                </span>
+                                <span class="inline-block font-mono text-xs font-bold px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                                    Grade: 8.01 CGPA
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Degree 3: HSC -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-sky-400 border-4 border-slate-50 dark:border-[#0B1120] shadow-md shadow-sky-400/40"></span>
+                        <div class="rounded-2xl bg-white dark:bg-[#1E293B]/70 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-lg hover:border-sky-400/50 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-sky-400/15 text-sky-400 flex items-center justify-center text-xl shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-school"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                                        Higher Secondary Certificate (HSC - Commerce / E-Commerce, GSEB)
+                                    </h3>
+                                    <p class="text-sm sm:text-base font-medium text-sky-600 dark:text-sky-400 mt-0.5">
+                                        C M Desai High School — Virpur, Mahisagar
+                                    </p>
+                                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                                        Commerce General &amp; E-Commerce / Electronic Commerce
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="sm:text-right shrink-0 flex sm:flex-col items-center sm:items-end gap-2">
+                                <span class="inline-block font-mono text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-200/80 dark:bg-[#0B1120] text-slate-700 dark:text-slate-300">
+                                    June 2019 – May 2021
+                                </span>
+                                <span class="inline-block font-mono text-xs font-bold px-3 py-1 rounded-lg bg-sky-400/15 text-sky-600 dark:text-sky-400">
+                                    Grade: 63.47%
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. CONTACT SECTION -->
+        <section id="contact" class="py-20 sm:py-28 border-t border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal max-w-3xl mx-auto text-center mb-14">
+                    <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-sky-500 dark:text-sky-400 font-semibold">07. Get In Touch</span>
+                    <h2 class="font-display mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+                        Let's Build Something Amazing Together
+                    </h2>
+                    <p class="mt-3 text-slate-600 dark:text-slate-400">
+                        Open to opportunities in Software Development, Full Stack Engineering, Backend APIs, and SaaS platforms.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 reveal">
+                    <!-- Direct Contact Info Cards -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="rounded-2xl bg-white dark:bg-[#1E293B]/70 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-6 shadow-lg flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-sky-400/15 text-sky-400 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="font-mono text-xs text-slate-500 dark:text-slate-400">Email</div>
+                                <a href="mailto:darshanjoshi537@gmail.com" class="block font-semibold text-slate-900 dark:text-white hover:text-sky-400 transition-colors truncate mt-0.5">
+                                    darshanjoshi537@gmail.com
+                                </a>
+                                <button onclick="copyEmail()" class="mt-2 inline-flex items-center gap-1.5 font-mono text-xs text-sky-500 dark:text-sky-400 hover:underline">
+                                    <i class="fa-regular fa-copy"></i> Copy Email
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="rounded-2xl bg-white dark:bg-[#1E293B]/70 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-6 shadow-lg flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-indigo-400/15 text-indigo-400 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <div class="font-mono text-xs text-slate-500 dark:text-slate-400">Mobile</div>
+                                <a href="tel:+919316421680" class="block font-semibold text-slate-900 dark:text-white hover:text-indigo-400 transition-colors mt-0.5">
+                                    +91 9316421680
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="rounded-2xl bg-white dark:bg-[#1E293B]/70 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-6 shadow-lg flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-sky-400/15 text-sky-400 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <div class="font-mono text-xs text-slate-500 dark:text-slate-400">Location</div>
+                                <div class="font-semibold text-slate-900 dark:text-white mt-0.5">
+                                    Ahmedabad | Virpur - 388260, Mahisagar, Gujarat, India
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 pt-1">
+                            <a href="https://github.com/joshidarshan" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-white dark:bg-[#1E293B]/70 border border-slate-200 dark:border-slate-800 p-4 flex items-center justify-center gap-2.5 font-semibold text-sm text-slate-800 dark:text-white hover:border-sky-400 transition-all">
+                                <i class="fa-brands fa-github text-sky-400 text-lg"></i>
+                                <span>GitHub</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/darshanjoshi-/" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-white dark:bg-[#1E293B]/70 border border-slate-200 dark:border-slate-800 p-4 flex items-center justify-center gap-2.5 font-semibold text-sm text-slate-800 dark:text-white hover:border-indigo-400 transition-all">
+                                <i class="fa-brands fa-linkedin text-indigo-400 text-lg"></i>
+                                <span>LinkedIn</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Contact Message Form -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" novalidate class="rounded-2xl bg-white dark:bg-[#1E293B]/70 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xl space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="name" class="block font-mono text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">Your Name *</label>
+                                    <input type="text" id="name" name="name" placeholder="Enter your name" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-sky-400 transition-colors">
+                                    <p id="error-name" class="hidden mt-1.5 text-xs text-rose-500 font-medium"></p>
+                                </div>
+                                <div>
+                                    <label for="email" class="block font-mono text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">Your Email *</label>
+                                    <input type="email" id="email" name="email" placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-sky-400 transition-colors">
+                                    <p id="error-email" class="hidden mt-1.5 text-xs text-rose-500 font-medium"></p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="subject" class="block font-mono text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">Subject *</label>
+                                <input type="text" id="subject" name="subject" placeholder="Job Opportunity / Project Collaboration" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-sky-400 transition-colors">
+                                <p id="error-subject" class="hidden mt-1.5 text-xs text-rose-500 font-medium"></p>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block font-mono text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">Message *</label>
+                                <textarea id="message" name="message" rows="4" placeholder="Write your message here..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-sky-400 transition-colors"></textarea>
+                                <p id="error-message" class="hidden mt-1.5 text-xs text-rose-500 font-medium"></p>
+                            </div>
+
+                            <button id="submit-btn" type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-400 text-[#0B1120] font-bold text-sm shadow-lg shadow-sky-400/20 hover:shadow-sky-400/35 hover:-translate-y-0.5 transition-all">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Send Message</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white dark:bg-[#0B1120] border-t border-slate-200 dark:border-slate-800/80 py-10 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-400 to-indigo-400 flex items-center justify-center text-[#0B1120] font-mono font-bold text-xs">
+                    DJ
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    © 2026 <span class="font-semibold text-slate-900 dark:text-white">Darshan Joshi</span>. Building Something Meaningful.
+                </p>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/joshidarshan" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="p-2 rounded-lg text-slate-500 hover:text-sky-400 transition-colors">
+                    <i class="fa-brands fa-github text-lg"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/darshanjoshi-/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-2 rounded-lg text-slate-500 hover:text-indigo-400 transition-colors">
+                    <i class="fa-brands fa-linkedin text-lg"></i>
+                </a>
+                <a href="mailto:darshanjoshi537@gmail.com" aria-label="Email" class="p-2 rounded-lg text-slate-500 hover:text-sky-400 transition-colors">
+                    <i class="fa-solid fa-envelope text-lg"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PROJECT DETAIL MODAL -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0B1120]/80 backdrop-blur-sm transition-opacity" role="dialog" aria-modal="true">
+        <div class="relative w-full max-w-2xl rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden transform transition-all">
+            <div class="flex items-center justify-between px-6 py-4 bg-slate-50 dark:bg-[#0B1120] border-b border-slate-200 dark:border-slate-800">
+                <span id="modal-badge" class="font-mono text-xs px-3 py-1 rounded-full bg-sky-400/15 text-sky-600 dark:text-sky-400 font-semibold">Category</span>
+                <button onclick="closeProjectModal()" aria-label="Close Modal" class="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-5 max-h-[80vh] overflow-y-auto">
+                <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Project Title</h3>
+                <p id="modal-description" class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base"></p>
+
+                <div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-[#0B1120]/90 border border-slate-200 dark:border-slate-800">
+                    <h4 class="font-mono text-xs uppercase tracking-wider text-sky-500 dark:text-sky-400 font-bold mb-3">Key Implementation Highlights</h4>
+                    <ul id="modal-features" class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300"></ul>
+                </div>
+
+                <div>
+                    <h4 class="font-mono text-xs uppercase tracking-wider text-slate-500 mb-2.5">Technologies Used</h4>
+                    <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <div class="px-6 py-4 bg-slate-50 dark:bg-[#0B1120] border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+                <div id="modal-repo-container"></div>
+                <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-white font-semibold text-sm hover:opacity-90 transition-opacity ml-auto">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- APPLICATION SCRIPT -->
+    <script>
+        // 1. Dark / Light Theme Switcher (Defaults to Dark Mode #0B1120)
+        const htmlElement = document.documentElement;
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+
+        function setTheme(isDark) {
+            if (isDark) {
+                htmlElement.classList.add('dark');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                htmlElement.classList.remove('dark');
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        const savedTheme = localStorage.getItem('theme');
+        setTheme(savedTheme !== 'light');
+
+        themeToggleBtn.addEventListener('click', () => {
+            setTheme(!htmlElement.classList.contains('dark'));
+        });
+
+        // 2. Responsive Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden', !isHidden);
+            mobileMenuIcon.classList.replace(isHidden ? 'fa-bars' : 'fa-xmark', isHidden ? 'fa-xmark' : 'fa-bars');
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
+            });
+        });
+
+        // 3. Animated Typing Subtitle
+        const roles = [
+            "Software Developer",
+            "Full Stack Developer",
+            "SaaS Application Developer",
+            "Backend & API Developer",
+            "Java | Laravel | Python",
+            "AI/ML & DevOps Enthusiast"
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingEl = document.getElementById('typing-text');
+
+        function typeEffect() {
+            const currentRole = roles[roleIndex];
+            if (isDeleting) {
+                typingEl.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingEl.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 40 : 80;
+            if (!isDeleting && charIndex === currentRole.length) {
+                speed = 1600;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                speed = 350;
+            }
+            setTimeout(typeEffect, speed);
+        }
+        document.addEventListener('DOMContentLoaded', typeEffect);
+
+        // 4. Subtle Particle Network Canvas in Hero
+        const canvas = document.getElementById('hero-particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            if (!canvas) return;
+            canvas.width = canvas.parentElement.offsetWidth;
+            canvas.height = canvas.parentElement.offsetHeight;
+            initParticles();
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(42, Math.floor((canvas.width * canvas.height) / 24000));
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: (Math.random() - 0.5) * 0.45,
+                    r: Math.random() * 1.8 + 1
+                });
+            }
+        }
+
+        function animateParticles() {
+            if (!ctx) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const isDark = htmlElement.classList.contains('dark');
+            const dotColor = isDark ? 'rgba(56, 189, 248, 0.45)' : 'rgba(56, 189, 248, 0.55)';
+            const lineColor = isDark ? 'rgba(129, 140, 248, 0.14)' : 'rgba(129, 140, 248, 0.2)';
+
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = dotColor;
+                ctx.fill();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dx = p.x - p2.x;
+                    const dy = p.y - p2.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 130) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = lineColor;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            animateParticles();
+        });
+
+        // 5. Project Category Filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-white', 'dark:bg-sky-400', 'text-slate-900', 'dark:text-[#0B1120]', 'shadow-sm');
+                    b.classList.add('text-slate-600', 'dark:text-slate-300');
+                });
+                btn.classList.add('active', 'bg-white', 'dark:bg-sky-400', 'text-slate-900', 'dark:text-[#0B1120]', 'shadow-sm');
+                btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+
+                const filter = btn.getAttribute('data-filter');
+                projectCards.forEach(card => {
+                    const cat = card.getAttribute('data-category');
+                    card.classList.toggle('hidden', filter !== 'all' && cat !== filter);
+                });
+            });
+        });
+
+        // 6. Project Details Modal
+        const projectDetails = {
+            lpg: {
+                title: "LPG Booking System",
+                badge: "Laravel / PHP • Full Stack Web",
+                description: "A web-based LPG booking platform designed to streamline gas cylinder reservations with customer authentication, booking request history, and administrative approval workflows.",
+                features: [
+                    "Built customer authentication, booking request submission, and booking history tracking.",
+                    "Implemented admin approval workflows with status tracking dashboards and generated reports.",
+                    "Designed and managed normalized MySQL database schemas with full CRUD operations and strict data validations.",
+                    "Developed interactive forms and responsive UI using HTML, CSS, and JavaScript."
+                ],
+                tags: ["Laravel", "PHP", "MySQL", "HTML", "CSS", "JavaScript"],
+                repoUrl: ""
+            },
+            sms: {
+                title: "Student Management System",
+                badge: ".NET / C# • Academic Portal",
+                description: "A comprehensive student management portal developed using ASP.NET Web Forms, C#, and SQL Server to centralize student records, course enrollments, and examination results.",
+                features: [
+                    "Managed student profiles, course assignments, and exam results with complete CRUD functionality.",
+                    "Implemented secure login authentication and role-protected administrative access.",
+                    "Engineered relational SQL Server database integration for accurate academic record retrieval."
+                ],
+                tags: ["ASP.NET Web Forms", "C#", "SQL Server"],
+                repoUrl: "https://github.com/joshidarshan/College-Management-system"
+            },
+            upteams: {
+                title: "UpTeams® — Field Staff Productivity Platform",
+                badge: "Full Stack SaaS • Production Role",
+                description: "A SaaS productivity application built for managing and streamlining field staff operations, task assignments, and real-time reporting across teams.",
+                features: [
+                    "Engineered end-to-end full-stack features for field staff productivity and operational workflows.",
+                    "Built scalable REST APIs and backend logic in Laravel to support real-time tracking and status reporting.",
+                    "Optimized team management dashboards for actionable operational visibility."
+                ],
+                tags: ["Full Stack", "SaaS", "REST APIs", "Laravel"],
+                repoUrl: ""
+            }
+        };
+
+        const modal = document.getElementById('project-modal');
+        function openProjectModal(key) {
+            const item = projectDetails[key];
+            if (!item) return;
+
+            document.getElementById('modal-badge').textContent = item.badge;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-description').textContent = item.description;
+
+            document.getElementById('modal-features').innerHTML = item.features.map(f => `
+                <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-check text-sky-400 mt-1 shrink-0"></i>
+                    <span>${f}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('modal-tags').innerHTML = item.tags.map(t => `
+                <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-[#0B1120] text-sky-600 dark:text-sky-400 border border-slate-200 dark:border-slate-800">${t}</span>
+            `).join('');
+
+            const repoContainer = document.getElementById('modal-repo-container');
+            if (item.repoUrl) {
+                repoContainer.innerHTML = `
+                    <a href="${item.repoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-400 text-[#0B1120] font-bold text-sm">
+                        <i class="fa-brands fa-github"></i>
+                        <span>View Source on GitHub</span>
+                    </a>
+                `;
+            } else {
+                repoContainer.innerHTML = '';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeProjectModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeProjectModal();
+        });
+
+        // 7. Toast Notification & Copy Email
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const isSuccess = type === 'success';
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-xl bg-[#0F172A] text-white border ${isSuccess ? 'border-sky-400/50' : 'border-rose-500/50'} shadow-2xl transform transition-all duration-300 translate-y-4 opacity-0 max-w-sm`;
+            toast.innerHTML = `
+                <i class="fa-solid ${isSuccess ? 'fa-circle-check text-sky-400' : 'fa-circle-exclamation text-rose-400'} text-lg shrink-0"></i>
+                <span class="text-sm font-medium leading-snug">${message}</span>
+            `;
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('translate-y-4', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3800);
+        }
+
+        function copyEmail() {
+            const emailStr = "darshanjoshi537@gmail.com";
+            const temp = document.createElement('textarea');
+            temp.value = emailStr;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast('Copied email: ' + emailStr, 'success');
+            } catch (e) {
+                showToast('Unable to copy email.', 'error');
+            }
+            document.body.removeChild(temp);
+        }
+
+        // 8. Contact Form Client-Side Validation
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            const formFields = {
+                name: {
+                    el: document.getElementById('name'),
+                    err: document.getElementById('error-name'),
+                    check: v => v.trim().length >= 2 ? '' : 'Please enter your name (min 2 characters).'
+                },
+                email: {
+                    el: document.getElementById('email'),
+                    err: document.getElementById('error-email'),
+                    check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Please enter a valid email address.'
+                },
+                subject: {
+                    el: document.getElementById('subject'),
+                    err: document.getElementById('error-subject'),
+                    check: v => v.trim().length >= 3 ? '' : 'Please enter a subject.'
+                },
+                message: {
+                    el: document.getElementById('message'),
+                    err: document.getElementById('error-message'),
+                    check: v => v.trim().length >= 10 ? '' : 'Please enter a message (min 10 characters).'
+                }
+            };
+
+            Object.values(formFields).forEach(f => {
+                if (!f.el || !f.err) return;
+                f.el.addEventListener('input', () => {
+                    if (!f.check(f.el.value)) {
+                        f.err.classList.add('hidden');
+                        f.el.classList.remove('border-rose-500');
+                    }
+                });
+            });
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let valid = true;
+                Object.values(formFields).forEach(f => {
+                    if (!f.el || !f.err) return;
+                    const msg = f.check(f.el.value);
+                    if (msg) {
+                        valid = false;
+                        f.err.textContent = msg;
+                        f.err.classList.remove('hidden');
+                        f.el.classList.add('border-rose-500');
+                    } else {
+                        f.err.classList.add('hidden');
+                        f.el.classList.remove('border-rose-500');
+                    }
+                });
+
+                if (!valid) {
+                    showToast('Please complete all required fields properly.', 'error');
+                    return;
+                }
+
+                const btn = document.getElementById('submit-btn');
+                const prev = btn.innerHTML;
+                btn.disabled = true;
+                btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Sending...</span>`;
+
+                setTimeout(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = prev;
+                    contactForm.reset();
+                    showToast('Message sent to Darshan Joshi! Thank you for reaching out.', 'success');
+                }, 750);
+            });
+        }
+
+        // 9. Scroll Reveal & Active Navigation Section Spy
+        const revealEls = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        revealEls.forEach(el => revealObserver.observe(el));
+
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(sec => {
+                const top = sec.offsetTop - 130;
+                if (window.scrollY >= top) {
+                    current = sec.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active-link');
+                if (link.getAttribute('data-section') === current) {
+                    link.classList.add('active-link');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
